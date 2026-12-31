@@ -16,6 +16,14 @@ Market risk analysts need to know when gold bid prices tend to move most, how la
 
 HistData supplies bid-only OHLC bars in fixed EST (UTC−5 throughout the year). The six annual source pages and observed archive SHA-256 checksums are in [the provenance record](data/public/provenance.json). I found a free-download offer and technical format specification and found no explicit license for republishing the archives or quote rows. The public project includes code, aggregate results and rendered analysis. Acquire the original ZIPs through the provider's annual download pages. [HistData data specification](https://www.histdata.com/f-a-q/data-files-detailed-specification/) · [HistData FAQ](https://www.histdata.com/f-a-q/)
 
+## Power BI report preview
+
+The following are static page captures rendered from the native Power BI PDF export; interactive matrices can be scrolled in Desktop to see the remaining columns and months.
+
+![Sessions page](images/native-dashboard-1.png)
+
+![Risk and seasonality page](images/native-dashboard-2.png)
+
 ## Reproduce
 
 Use Python 3.14 and save the six official annual XAUUSD Generic ASCII ZIPs for 2020–2025 under `data/raw/`. The program verifies the archive contents and accepts the official year suffix with or without a separating underscore. Compare local hashes to the provenance record before comparing figures.
@@ -40,7 +48,7 @@ To reproduce the BigQuery checks, use a private Google Cloud project and Applica
 
 ## Verification status
 
-Python was rerun on 2026-12-31 and reproduces the published aggregates. Prior Desktop DAX evidence is included; BigQuery live reconciliation and cache-off partition benchmark passed; final Desktop refresh/export remains pending due to access limitations. The repository intentionally excludes raw archives, row-level derived inputs, embedded snapshots and private learning materials. See [data dictionary and cleaning log](docs/data-dictionary.md).
+Python was rerun on 2026-12-31 and reproduces the published aggregates. BigQuery live reconciliation and cache-off partition benchmark passed. On 2026-12-31, the reviewed Power BI Desktop model refreshed successfully, both report pages rendered, session and year-group slicers reacted correctly, and all 11 DAX checks matched Python at absolute tolerance 1e-9. The native PBIX and two-page PDF were exported for local use. The repository intentionally excludes raw archives, row-level derived inputs, embedded snapshots and private learning materials. See [data dictionary and cleaning log](docs/data-dictionary.md).
 
 
 ### BigQuery validation
