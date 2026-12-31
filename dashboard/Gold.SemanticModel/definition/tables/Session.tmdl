@@ -1,0 +1,10 @@
+table Session
+
+	column session
+		dataType: string
+		summarizeBy: none
+		sourceColumn: session
+
+	partition Session = m
+		mode: import
+		source = #table(type table [session=text], {{"Asia"}, {"London_Only"}, {"Overlap"}, {"NewYork_Only"}})

@@ -1,0 +1,36 @@
+table MonthReturn
+
+	measure 'Monthly return' = SELECTEDVALUE(MonthReturn[monthly_return])
+		formatString: 0.00%
+
+	measure 'Month sample days' = SUM(MonthReturn[n_days])
+		formatString: #,0
+
+	column regime
+		dataType: string
+		summarizeBy: none
+		sourceColumn: regime
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month
+
+	column n_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: n_days
+
+	column monthly_return
+		dataType: double
+		summarizeBy: none
+		sourceColumn: monthly_return
+
+	partition MonthReturn = m
+		mode: import
+		source = let Header = Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "\monthly_returns.csv"), [Delimiter=",",Encoding=65001])), Nulls = Table.ReplaceValue(Header, "", null, Replacer.ReplaceValue, Table.ColumnNames(Header)), Typed = Table.TransformColumnTypes(Nulls, {{"regime", type text}, {"year", Int64.Type}, {"month", Int64.Type}, {"n_days", Int64.Type}, {"monthly_return", type number}}, "en-US") in Typed

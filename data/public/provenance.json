@@ -1,0 +1,113 @@
+{
+  "archives": [
+    {
+      "est_year": 2020,
+      "source_page": "https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes/xauusd/2020",
+      "filename": "HISTDATA_COM_ASCII_XAUUSD_M1_2020.zip",
+      "sha256": "4942ba4cc97b85b8fa3ec62a6a35925632722910eeb5478b1a87d728d62a3d11",
+      "raw_rows": 354351,
+      "min_utc": "2020-01-01T23:00:00+00:00",
+      "max_utc": "2020-12-31T21:58:00+00:00"
+    },
+    {
+      "est_year": 2021,
+      "source_page": "https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes/xauusd/2021",
+      "filename": "HISTDATA_COM_ASCII_XAUUSD_M1_2021.zip",
+      "sha256": "312229c9db5b39138c41b1e488d00ed32e158a0d1fc3f23a225b223c3271c0a4",
+      "raw_rows": 353446,
+      "min_utc": "2021-01-03T23:00:00+00:00",
+      "max_utc": "2021-12-31T21:58:00+00:00"
+    },
+    {
+      "est_year": 2022,
+      "source_page": "https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes/xauusd/2022",
+      "filename": "HISTDATA_COM_ASCII_XAUUSD_M1_2022.zip",
+      "sha256": "e752b9d83a14b934099de372c1419ab476278e7cd949c313c3af06207960b1d8",
+      "raw_rows": 354628,
+      "min_utc": "2022-01-02T23:00:00+00:00",
+      "max_utc": "2022-12-30T21:57:00+00:00"
+    },
+    {
+      "est_year": 2023,
+      "source_page": "https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes/xauusd/2023",
+      "filename": "HISTDATA_COM_ASCII_XAUUSD_M1_2023.zip",
+      "sha256": "89a4f3f7ec2a52b29fbce8d4ca2ab650971817ae371b332f5fe471a488bcffc2",
+      "raw_rows": 308812,
+      "min_utc": "2023-01-02T23:00:00+00:00",
+      "max_utc": "2023-12-29T21:57:00+00:00"
+    },
+    {
+      "est_year": 2024,
+      "source_page": "https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes/xauusd/2024",
+      "filename": "HISTDATA_COM_ASCII_XAUUSD_M1_2024.zip",
+      "sha256": "6d47f5cb269e0c4f35c63c7532713aae7dcf98901f605458b00dd6a69e7105de",
+      "raw_rows": 355652,
+      "min_utc": "2024-01-01T23:00:00+00:00",
+      "max_utc": "2024-12-31T21:57:00+00:00"
+    },
+    {
+      "est_year": 2025,
+      "source_page": "https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes/xauusd/2025",
+      "filename": "HISTDATA_COM_ASCII_XAUUSD_M1_2025.zip",
+      "sha256": "dd0b4dc6983c07fafd89ba83b0c7f514aa16977654eaeb4c9fc8884ed359d98e",
+      "raw_rows": 354011,
+      "min_utc": "2025-01-01T23:00:00+00:00",
+      "max_utc": "2025-12-31T21:57:00+00:00"
+    }
+  ],
+  "profile": {
+    "raw_minute_rows": 2080900,
+    "valid_minute_rows": 2080540,
+    "exact_duplicate_rows": 360,
+    "conflicting_timestamp_rows": 0,
+    "nonpositive_or_invalid_ohlc_rows": 0,
+    "gaps_over_five_minutes": 2112,
+    "maximum_gap_minutes": 4576,
+    "first_utc": "2020-01-01T23:00:00+00:00",
+    "last_utc": "2025-12-31T21:57:00+00:00",
+    "dst_verification": [
+      {
+        "utc": "2024-01-15T12:59:00+00:00",
+        "london": "2024-01-15T12:59:00+00:00",
+        "new_york": "2024-01-15T07:59:00-05:00",
+        "session": "London_Only"
+      },
+      {
+        "utc": "2024-01-15T13:00:00+00:00",
+        "london": "2024-01-15T13:00:00+00:00",
+        "new_york": "2024-01-15T08:00:00-05:00",
+        "session": "Overlap"
+      },
+      {
+        "utc": "2024-01-15T16:00:00+00:00",
+        "london": "2024-01-15T16:00:00+00:00",
+        "new_york": "2024-01-15T11:00:00-05:00",
+        "session": "NewYork_Only"
+      },
+      {
+        "utc": "2024-07-15T11:59:00+00:00",
+        "london": "2024-07-15T12:59:00+01:00",
+        "new_york": "2024-07-15T07:59:00-04:00",
+        "session": "London_Only"
+      },
+      {
+        "utc": "2024-07-15T12:00:00+00:00",
+        "london": "2024-07-15T13:00:00+01:00",
+        "new_york": "2024-07-15T08:00:00-04:00",
+        "session": "Overlap"
+      },
+      {
+        "utc": "2024-07-15T15:00:00+00:00",
+        "london": "2024-07-15T16:00:00+01:00",
+        "new_york": "2024-07-15T11:00:00-04:00",
+        "session": "NewYork_Only"
+      },
+      {
+        "utc": "2024-03-15T12:00:00+00:00",
+        "london": "2024-03-15T12:00:00+00:00",
+        "new_york": "2024-03-15T08:00:00-04:00",
+        "session": "Overlap"
+      }
+    ]
+  }
+}

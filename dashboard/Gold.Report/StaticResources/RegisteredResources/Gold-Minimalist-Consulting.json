@@ -1,0 +1,13 @@
+{
+  "name": "Gold market Minimalist Consulting",
+  "dataColors": [
+    "#2563EB",
+    "#64748B",
+    "#8BA6CC",
+    "#B45309"
+  ],
+  "foreground": "#172B4D",
+  "background": "#FFFFFF",
+  "tableAccent": "#2563EB",
+  "bad": "#B45309"
+}

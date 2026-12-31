@@ -1,0 +1,25 @@
+{
+  "years": [
+    2020,
+    2025
+  ],
+  "split_year": 2023,
+  "full_period_risk": {
+    "price_days": 1547,
+    "return_days": 1546,
+    "annualized_volatility": 0.158777642303025,
+    "maximum_drawdown": -0.2143152500714932,
+    "historical_var_95": -0.015743630450231194,
+    "expected_shortfall_95": -0.02320669267777325,
+    "tail_observations": 78
+  },
+  "weekday_return_sign_agreement": 5,
+  "weekday_return_categories": 5,
+  "monthly_return_sign_agreement": 7,
+  "monthly_return_categories": 12,
+  "mean_month_return_rank_correlation": -0.3006993006993007,
+  "top_rv_session_by_regime": {
+    "2023 onward": "Overlap",
+    "Before 2023": "Overlap"
+  }
+}

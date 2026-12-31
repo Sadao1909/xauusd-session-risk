@@ -1,0 +1,52 @@
+table RiskDaily
+
+	measure 'Daily returns' = COUNT(RiskDaily[daily_log_return])
+		formatString: #,0
+
+	measure 'Indexed close' = MAX(RiskDaily[price_index])
+		formatString: 0.0
+
+	measure 'Peak drawdown' = MIN(RiskDaily[drawdown])
+		formatString: 0.00%
+
+	measure 'Rolling volatility' = MAX(RiskDaily[rolling_30d_vol])
+		formatString: 0.00%
+
+	measure 'Annualized volatility' = IF([Daily returns] >= 2, STDEV.S(RiskDaily[daily_log_return]) * SQRT(252))
+		formatString: 0.00%
+
+	measure '95% VaR' = PERCENTILEX.INC(FILTER(RiskDaily, NOT ISBLANK(RiskDaily[daily_log_return])), RiskDaily[daily_log_return], 0.05)
+		formatString: 0.00%
+
+	measure '95% expected shortfall' = VAR LossCut = [95% VaR] RETURN AVERAGEX(FILTER(RiskDaily, NOT ISBLANK(RiskDaily[daily_log_return]) && RiskDaily[daily_log_return] <= LossCut), RiskDaily[daily_log_return])
+		formatString: 0.00%
+
+	column trade_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: trade_date
+		formatString: dd MMM yyyy
+
+	column daily_log_return
+		dataType: double
+		summarizeBy: none
+		sourceColumn: daily_log_return
+
+	column price_index
+		dataType: double
+		summarizeBy: none
+		sourceColumn: price_index
+
+	column drawdown
+		dataType: double
+		summarizeBy: none
+		sourceColumn: drawdown
+
+	column rolling_30d_vol
+		dataType: double
+		summarizeBy: none
+		sourceColumn: rolling_30d_vol
+
+	partition RiskDaily = m
+		mode: import
+		source = let Header = Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "\daily_risk.csv"), [Delimiter=",",Encoding=65001])), Nulls = Table.ReplaceValue(Header, "", null, Replacer.ReplaceValue, Table.ColumnNames(Header)), Typed = Table.TransformColumnTypes(Nulls, {{"trade_date", type date}, {"daily_log_return", type number}, {"price_index", type number}, {"drawdown", type number}, {"rolling_30d_vol", type number}}, "en-US") in Typed

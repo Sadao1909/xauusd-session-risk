@@ -1,0 +1,1 @@
+expression DataFolder = "C:\XAUUSD\summary" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

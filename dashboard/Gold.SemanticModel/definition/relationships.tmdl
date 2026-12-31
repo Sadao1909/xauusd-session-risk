@@ -1,0 +1,19 @@
+relationship 94ac1aad-f6b2-54b5-b7d4-15844076d0d5
+	fromColumn: SessionDaily.trade_date
+	toColumn: Calendar.trade_date
+
+relationship bd0bf36a-b09f-5950-be8a-0ea8c16e859d
+	fromColumn: SessionDaily.session
+	toColumn: Session.session
+
+relationship df09fa99-a59e-5347-8264-3925552b10e6
+	fromColumn: RiskDaily.trade_date
+	toColumn: Calendar.trade_date
+
+relationship e06f16bd-7ad6-5e66-882c-e6e019ab2599
+	fromColumn: Calendar.regime
+	toColumn: Period.regime
+
+relationship 5b320bc8-935b-5502-9a29-c8373fc91e69
+	fromColumn: MonthReturn.regime
+	toColumn: Period.regime

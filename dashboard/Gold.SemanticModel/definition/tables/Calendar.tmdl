@@ -1,0 +1,23 @@
+table Calendar
+	dataCategory: Time
+
+	column trade_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: trade_date
+		formatString: dd MMM yyyy
+		isKey
+
+	column weekday
+		dataType: string
+		summarizeBy: none
+		sourceColumn: weekday
+
+	column regime
+		dataType: string
+		summarizeBy: none
+		sourceColumn: regime
+
+	partition Calendar = m
+		mode: import
+		source = let Start = #date(2020, 1, 1), Stop = #date(2025, 12, 31), Days = List.Dates(Start, Duration.Days(Stop-Start)+1, #duration(1,0,0,0)), TableOfDates = Table.FromList(Days, Splitter.SplitByNothing(), type table [trade_date=date]), Weekday = Table.AddColumn(TableOfDates, "weekday", each Date.DayOfWeekName([trade_date], "en-US"), type text), Regime = Table.AddColumn(Weekday, "regime", each if Date.Year([trade_date]) < 2023 then "Before 2023" else "2023 onward", type text) in Regime

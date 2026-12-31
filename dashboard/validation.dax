@@ -1,0 +1,14 @@
+EVALUATE
+UNION(
+    ROW("Metric", "Returns", "DAX", [Daily returns], "Python", 1546, "Match", ABS(([Daily returns]) - (1546)) < 0.000000001),
+    ROW("Metric", "Annual volatility", "DAX", [Annualized volatility], "Python", 0.158777642303025, "Match", ABS(([Annualized volatility]) - (0.158777642303025)) < 0.000000001),
+    ROW("Metric", "Max drawdown", "DAX", [Peak drawdown], "Python", -0.2143152500714932, "Match", ABS(([Peak drawdown]) - (-0.2143152500714932)) < 0.000000001),
+    ROW("Metric", "Historical VaR", "DAX", [95% VaR], "Python", -0.015743630450231194, "Match", ABS(([95% VaR]) - (-0.015743630450231194)) < 0.000000001),
+    ROW("Metric", "Expected shortfall", "DAX", [95% expected shortfall], "Python", -0.02320669267777325, "Match", ABS(([95% expected shortfall]) - (-0.02320669267777325)) < 0.000000001),
+    ROW("Metric", "Session rows", "DAX", [Session days], "Python", 6143, "Match", ABS(([Session days]) - (6143)) < 0.000000001),
+    ROW("Metric", "Overlap rows", "DAX", CALCULATE([Session days], 'Session'[session] = "Overlap"), "Python", 1501, "Match", ABS((CALCULATE([Session days], 'Session'[session] = "Overlap")) - (1501)) < 0.000000001),
+    ROW("Metric", "Overlap range", "DAX", CALCULATE([Range per quoted hour], 'Session'[session] = "Overlap"), "Python", 5.9403145196526683, "Match", ABS((CALCULATE([Range per quoted hour], 'Session'[session] = "Overlap")) - (5.9403145196526683)) < 0.000000001),
+    ROW("Metric", "Overlap RV", "DAX", CALCULATE([Volatility per sqrt hour], 'Session'[session] = "Overlap"), "Python", 0.0029465057074258491, "Match", ABS((CALCULATE([Volatility per sqrt hour], 'Session'[session] = "Overlap")) - (0.0029465057074258491)) < 0.000000001),
+    ROW("Metric", "Recent overlap rows", "DAX", CALCULATE([Session days], 'Session'[session] = "Overlap", 'Period'[regime] = "2023 onward"), "Python", 728, "Match", ABS((CALCULATE([Session days], 'Session'[session] = "Overlap", 'Period'[regime] = "2023 onward")) - (728)) < 0.000000001),
+    ROW("Metric", "Recent overlap RV", "DAX", CALCULATE([Volatility per sqrt hour], 'Session'[session] = "Overlap", 'Period'[regime] = "2023 onward"), "Python", 0.0027405122936871706, "Match", ABS((CALCULATE([Volatility per sqrt hour], 'Session'[session] = "Overlap", 'Period'[regime] = "2023 onward")) - (0.0027405122936871706)) < 0.000000001)
+)

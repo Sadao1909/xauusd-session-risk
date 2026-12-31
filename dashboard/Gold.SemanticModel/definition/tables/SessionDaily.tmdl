@@ -1,0 +1,43 @@
+table SessionDaily
+
+	measure 'Session days' = COUNTROWS(SessionDaily)
+		formatString: #,0
+
+	measure 'Trading dates' = DISTINCTCOUNT(SessionDaily[trade_date])
+		formatString: #,0
+
+	measure 'Range per quoted hour' = AVERAGE(SessionDaily[range_per_hour])
+		formatString: 0.00
+
+	measure 'Volatility per sqrt hour' = AVERAGE(SessionDaily[rv_per_sqrt_hour])
+		formatString: 0.000%
+
+	column trade_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: trade_date
+		formatString: dd MMM yyyy
+
+	column session
+		dataType: string
+		summarizeBy: none
+		sourceColumn: session
+
+	column valid_session
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: valid_session
+
+	column range_per_hour
+		dataType: double
+		summarizeBy: none
+		sourceColumn: range_per_hour
+
+	column rv_per_sqrt_hour
+		dataType: double
+		summarizeBy: none
+		sourceColumn: rv_per_sqrt_hour
+
+	partition SessionDaily = m
+		mode: import
+		source = let Header = Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "\warehouse_sessions.csv"), [Delimiter=",",Encoding=65001])), Nulls = Table.ReplaceValue(Header, "", null, Replacer.ReplaceValue, Table.ColumnNames(Header)), Typed = Table.TransformColumnTypes(Nulls, {{"trade_date", type date}, {"session", type text}, {"valid_session", type logical}, {"range_per_hour", type number}, {"rv_per_sqrt_hour", type number}}, "en-US") in Table.SelectRows(Typed, each [valid_session] = true)

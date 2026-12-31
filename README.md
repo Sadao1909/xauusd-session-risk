@@ -1,24 +1,24 @@
 # XAUUSD session volatility and tail risk
 
-Market risk analysts need to know when gold bid prices tend to move most, how large historical tail losses were, and whether calendar patterns carry into another period. This study uses six complete annual HistData Generic ASCII M1 archives, covering 2020-2025, and compares 2020-2022 with 2023-2025.
+Market risk analysts need to know when gold bid prices tend to move most, how large historical tail losses were, and whether calendar patterns carry into another period. This study uses six complete annual HistData Generic ASCII M1 archives, covering 2020–2025, and compares 2020–2022 with 2023–2025.
 
 ## Findings
 
 | Evidence | How to use it |
 | --- | --- |
-| The **London-New York overlap** had the widest hourly range at **USD 5.94 per troy ounce per quoted hour** and the highest realized volatility at **0.295% per �hour** (1,501 session days). It ranked first in both periods. | Break out this window when reviewing intraday risk. Use quote coverage and session counts when comparing windows. |
-| Over **1,546 daily returns**, annualized volatility was **15.88%**, peak-to-trough drawdown was **-21.43%**, historical 95% VaR was **-1.57%**, and expected shortfall was **-2.32%** (78 returns in the tail). | Include the tail mean alongside the percentile when describing downside scenarios. Keep quote coverage and the sample interval visible. |
-| The sign of average monthly returns agreed in **7 of 12 months** across the two periods. Month rankings had Spearman **-0.30**. The highest mean weekday shifted from Wednesday to Thursday despite all five average weekday returns being positive in both periods. | Treat the calendar breakdown as exploratory. Month-of-year estimates use two or three observations per period, and rankings changed. |
+| The **London–New York overlap** had the widest hourly range at **USD 5.94 per troy ounce per quoted hour** and the highest realized volatility at **0.295% per √hour** (1,501 session days). It ranked first in both periods. | Break out this window when reviewing intraday risk. Use quote coverage and session counts when comparing windows. |
+| Over **1,546 daily returns**, annualized volatility was **15.88%**, peak-to-trough drawdown was **−21.43%**, historical 95% VaR was **−1.57%**, and expected shortfall was **−2.32%** (78 returns in the tail). | Include the tail mean alongside the percentile when describing downside scenarios. Keep quote coverage and the sample interval visible. |
+| The sign of average monthly returns agreed in **7 of 12 months** across the two periods. Month rankings had Spearman **−0.30**. The highest mean weekday shifted from Wednesday to Thursday despite all five average weekday returns being positive in both periods. | Treat the calendar breakdown as exploratory. Month-of-year estimates use two or three observations per period, and rankings changed. |
 
 ![Aggregate session and risk findings](images/findings.png)
 
 ## Data and publishing terms
 
-HistData supplies bid-only OHLC bars in fixed EST (UTC-5 throughout the year). The six annual source pages and observed archive SHA-256 checksums are in [the provenance record](data/public/provenance.json). I found a free-download offer and technical format specification and found no explicit license for republishing the archives or quote rows. The public project includes code, aggregate results and rendered analysis. Acquire the original ZIPs through the provider's annual download pages. [HistData data specification](https://www.histdata.com/f-a-q/data-files-detailed-specification/) � [HistData FAQ](https://www.histdata.com/f-a-q/)
+HistData supplies bid-only OHLC bars in fixed EST (UTC−5 throughout the year). The six annual source pages and observed archive SHA-256 checksums are in [the provenance record](data/public/provenance.json). I found a free-download offer and technical format specification and found no explicit license for republishing the archives or quote rows. The public project includes code, aggregate results and rendered analysis. Acquire the original ZIPs through the provider's annual download pages. [HistData data specification](https://www.histdata.com/f-a-q/data-files-detailed-specification/) · [HistData FAQ](https://www.histdata.com/f-a-q/)
 
 ## Reproduce
 
-Use Python 3.14 and save the six official annual XAUUSD Generic ASCII ZIPs for 2020-2025 under `data/raw/`. The program verifies the archive contents and accepts the official year suffix with or without a separating underscore. Compare local hashes to the provenance record before comparing figures.
+Use Python 3.14 and save the six official annual XAUUSD Generic ASCII ZIPs for 2020–2025 under `data/raw/`. The program verifies the archive contents and accepts the official year suffix with or without a separating underscore. Compare local hashes to the provenance record before comparing figures.
 
 ```powershell
 python -m venv .venv
@@ -36,10 +36,9 @@ To reproduce the BigQuery checks, use a private Google Cloud project and Applica
 .venv\Scripts\python.exe -m gold.warehouse --project YOUR_PROJECT_ID --location YOUR_BIGQUERY_LOCATION
 ```
 
-[Methodology](docs/methodology.md) � [Executive brief](docs/executive-brief.md) � [Validation](docs/validation.md)
+[Methodology](docs/methodology.md) · [Executive brief](docs/executive-brief.md) · [Validation](docs/validation.md)
 
 ## Verification status
 
 Python was rerun on 2026-12-31 and reproduces the published aggregates. Prior Desktop DAX evidence is included; final Desktop refresh/export and live BigQuery reconciliation/benchmark remain pending due to access limitations. The repository intentionally excludes raw archives, row-level derived inputs, embedded snapshots and private learning materials. See [data dictionary and cleaning log](docs/data-dictionary.md).
-
 

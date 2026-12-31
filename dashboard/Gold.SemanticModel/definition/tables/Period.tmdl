@@ -1,0 +1,10 @@
+table Period
+
+	column regime
+		dataType: string
+		summarizeBy: none
+		sourceColumn: regime
+
+	partition Period = m
+		mode: import
+		source = #table(type table [regime=text], {{"Before 2023"}, {"2023 onward"}})

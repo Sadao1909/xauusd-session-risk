@@ -1,0 +1,13 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Calendar
+ref table Period
+ref table Session
+ref table SessionDaily
+ref table RiskDaily
+ref table MonthReturn
