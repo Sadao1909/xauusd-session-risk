@@ -40,5 +40,9 @@ To reproduce the BigQuery checks, use a private Google Cloud project and Applica
 
 ## Verification status
 
-Python was rerun on 2026-12-31 and reproduces the published aggregates. Prior Desktop DAX evidence is included; final Desktop refresh/export and live BigQuery reconciliation/benchmark remain pending due to access limitations. The repository intentionally excludes raw archives, row-level derived inputs, embedded snapshots and private learning materials. See [data dictionary and cleaning log](docs/data-dictionary.md).
+Python was rerun on 2026-12-31 and reproduces the published aggregates. Prior Desktop DAX evidence is included; BigQuery live reconciliation and cache-off partition benchmark passed; final Desktop refresh/export remains pending due to access limitations. The repository intentionally excludes raw archives, row-level derived inputs, embedded snapshots and private learning materials. See [data dictionary and cleaning log](docs/data-dictionary.md).
 
+
+### BigQuery validation
+
+The US sandbox uses integer-range year partitions on trade_year (clustered by session for the session table). This preserves historical partitions despite the sandbox 60-day date-partition expiry. Both raw tables were verified before transformation; all 8,038 session rows and 1,547 daily observations were retained. Full-period, six annual and four session metrics reconciled with Python. The 2025 query processed 278,865 unpartitioned bytes versus 46,581 partitioned bytes (83.30% reduction); both jobs reported 10,485,760 billed bytes, so no billed-byte savings are claimed. See [actual job evidence](docs/bigquery-evidence.json) and [recovery notes](docs/bigquery-recovery.md).

@@ -1,0 +1,64 @@
+{
+  "engine": "Google BigQuery (GoogleSQL)",
+  "raw_loads": {
+    "daily": {
+      "expected_rows": 1547,
+      "before_rows": 1547,
+      "raw_rows": 1547,
+      "load_job_id": null,
+      "count_job_id": "1ca5f79b-8288-4b0d-aa9d-37148d85a078"
+    },
+    "sessions": {
+      "expected_rows": 8038,
+      "before_rows": 8038,
+      "raw_rows": 8038,
+      "load_job_id": null,
+      "count_job_id": "6d1ce082-8840-4110-bee2-734b873753ce"
+    }
+  },
+  "transform_job_id": "fcdaa09c-0bf0-40ef-9c23-935e143992f1",
+  "grain_job_id": "b01f7db3-f1e2-466d-aaa8-eb6be3c64a25",
+  "grains": {
+    "session_rows": 8038,
+    "distinct_session_rows": 8038,
+    "daily_rows": 1547,
+    "distinct_daily_rows": 1547,
+    "invalid_eligible_sessions": 0
+  },
+  "period_risk": {
+    "rows": 1,
+    "scanned_bytes": 24744,
+    "billed_bytes": 10485760,
+    "job_id": "9ea8f081-528b-477a-9b8c-28320176cd74"
+  },
+  "annual_risk": {
+    "rows": 6,
+    "scanned_bytes": 24744,
+    "billed_bytes": 10485760,
+    "job_id": "91c30822-2074-4208-b703-0d95e7b64e65"
+  },
+  "session_metrics": {
+    "rows": 4,
+    "scanned_bytes": 214561,
+    "billed_bytes": 10485760,
+    "job_id": "221662e3-7603-4ab5-bb3c-79b4824d5e84"
+  },
+  "benchmark": {
+    "year": 2025,
+    "reconciled_sessions": 4,
+    "unpartitioned": {
+      "dry_run_bytes": 278865,
+      "scanned_bytes": 278865,
+      "billed_bytes": 10485760,
+      "cache_hit": false,
+      "job_id": "797cde21-237b-4683-8081-ad41add7f781"
+    },
+    "year_partitioned": {
+      "dry_run_bytes": 46581,
+      "scanned_bytes": 46581,
+      "billed_bytes": 10485760,
+      "cache_hit": false,
+      "job_id": "7e770e69-cb45-4969-9309-b3df79916464"
+    }
+  }
+}

@@ -1,11 +1,9 @@
-# BigQuery recovery procedure
+# BigQuery recovery and verification
 
-The prior zero-row result is not a verified diagnosis. First query both raw tables independently:
+On 2026-12-31 the existing raw tables contained 1,547 daily rows and 8,038 session rows while the transformed tables contained zero rows. The original DATE_TRUNC(trade_date, YEAR) partitions had 5,184,000,000 ms (60 days) expiration, making historical partitions immediately eligible for expiration. Re-running the original CTAS reproduced the zero-row result.
 
-```sql
-SELECT COUNT(*) AS raw_daily FROM `YOUR_PROJECT_ID.gold_raw.daily_returns`;
-SELECT COUNT(*) AS raw_sessions FROM `YOUR_PROJECT_ID.gold_raw.session_summary`;
-```
+The corrected SQL uses RANGE_BUCKET on the explicit trade_year integer field; integer-range partitions do not support partition expiration. The new tables have the _year suffix, preserving the pre-existing objects. The sandbox table-level expiration still applies, so rebuild from raw inputs when needed.
 
-Expected counts from the actual local CSVs: 1,547 daily rows and 8,038 session rows. If empty, load with explicit schemas, skipped header, zero bad rows and wait for both load jobs to finish before executing 02_cleaning.sql. If nonempty, inspect the jobs' errors and compare raw results against those counts before rebuilding the destination. Then execute the grain, annual, session and tail-risk reconciliations. Benchmark the identical filtered analytical query with cache disabled on unpartitioned versus year-partitioned data and retain real job IDs and bytes processed/billed. Do not treat estimated bytes as actual billed bytes.
+Run the warehouse module as described in the README. It verifies raw counts before transformation, validates unique grain and eligible session integrity, reconciles period/annual/session aggregates, and compares cache-off queries against an unpartitioned temporary reference with the same year and date filters.
 
+The live result and job IDs are in [bigquery-evidence.json](bigquery-evidence.json). No row-level records or credentials are published. Reference: [BigQuery partition expiration documentation](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables).

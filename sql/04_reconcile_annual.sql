@@ -6,7 +6,7 @@ WITH prices AS (
     EXP(SUM(COALESCE(daily_log_return, 0.0)) OVER (
       ORDER BY trade_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     )) AS index_value
-  FROM `{{project}}.gold.daily_returns`
+  FROM `{{project}}.gold.daily_returns_year`
 ),
 by_year AS (
   SELECT

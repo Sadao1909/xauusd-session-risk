@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 CAP = 128 * 1024 * 1024
-SESSION_COLUMNS = "trade_date, session, minutes, return_bars, valid_session, range_per_hour, rv_per_sqrt_hour"
+SESSION_COLUMNS = "trade_year, trade_date, session, minutes, return_bars, valid_session, range_per_hour, rv_per_sqrt_hour"
 
 
 def render(name: str, project: str, location: str) -> str:
@@ -86,7 +86,7 @@ def benchmark(client: bigquery.Client, table: str, schema: str, year: int) -> di
         sql = f"""
             SELECT session, COUNT(*) AS n_days, AVG(rv_per_sqrt_hour) AS mean_rv
             FROM `{relation}`
-            WHERE trade_date >= DATE '{year}-01-01' AND trade_date < DATE '{year+1}-01-01'
+            WHERE trade_year = {year} AND trade_date >= DATE '{year}-01-01' AND trade_date < DATE '{year+1}-01-01'
               AND valid_session
             GROUP BY session ORDER BY session
         """
@@ -141,7 +141,7 @@ def run(project: str, location: str, source: Path) -> None:
                            "billed_bytes": job.total_bytes_billed, "job_id": job.job_id}
         print(f"Reconciled {label}.", flush=True)
     schema = f"{project}.gold"
-    evidence["benchmark"] = benchmark(client, f"{schema}.session_summary", schema, results["years"][-1])
+    evidence["benchmark"] = benchmark(client, f"{schema}.session_summary_year", schema, results["years"][-1])
     report = json.dumps(evidence, indent=2) + "\n"
     (source/"bigquery-evidence.json").write_text(report, encoding="utf-8")
     print(report, flush=True)
